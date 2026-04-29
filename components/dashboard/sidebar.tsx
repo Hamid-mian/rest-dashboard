@@ -20,9 +20,9 @@ import {
   LogOut,
   User,
   Bell,
+  X,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useState } from "react"
 
 const navigation = [
   {
@@ -95,9 +95,20 @@ const bottomNav = [
   },
 ]
 
-export function Sidebar() {
+interface SidebarProps {
+  collapsed?: boolean
+  onToggleCollapse?: () => void
+  mobile?: boolean
+  onMobileClose?: () => void
+}
+
+export function Sidebar({
+  collapsed = false,
+  onToggleCollapse,
+  mobile = false,
+  onMobileClose,
+}: SidebarProps) {
   const pathname = usePathname()
-  const [collapsed, setCollapsed] = useState(false)
 
   return (
     <aside
@@ -116,6 +127,18 @@ export function Sidebar() {
             <span className="font-semibold text-sidebar-foreground">RestoPOS</span>
           </Link>
         )}
+        {mobile && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-sidebar-foreground hover:bg-sidebar-accent md:hidden"
+            onClick={onMobileClose}
+          >
+            <X className="h-4 w-4" />
+            <span className="sr-only">Close sidebar</span>
+          </Button>
+        )}
         {collapsed && (
           <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center mx-auto">
             <UtensilsCrossed className="w-5 h-5 text-primary-foreground" />
@@ -124,23 +147,28 @@ export function Sidebar() {
       </div>
 
       {/* Collapse button */}
-      <Button
-        variant="ghost"
-        size="icon"
-        className="absolute -right-3 top-[50%] h-6 w-6 rounded-full border border-sidebar-border bg-sidebar text-sidebar-foreground hover:bg-sidebar-accent"
-        onClick={() => setCollapsed(!collapsed)}
-      >
-        {collapsed ? (
-          <ChevronRight className="h-3 w-3" />
-        ) : (
-          <ChevronLeft className="h-3 w-3" />
-        )}
-      </Button>
+      {!mobile && (
+        <Button
+          variant="ghost"
+          size="icon"
+          className="absolute -right-3 top-[50%] h-6 w-6 rounded-full border border-sidebar-border bg-sidebar text-sidebar-foreground hover:bg-sidebar-accent"
+          onClick={onToggleCollapse}
+        >
+          {collapsed ? (
+            <ChevronRight className="h-3 w-3" />
+          ) : (
+            <ChevronLeft className="h-3 w-3" />
+          )}
+        </Button>
+      )}
 
       {/* Navigation */}
       <nav className="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
         {navigation.map((item) => {
-          const isActive = pathname === item.href || pathname.startsWith(item.href + "/")
+          const isDashboardRoot = item.href === "/dashboard"
+          const isActive = isDashboardRoot
+            ? pathname === item.href
+            : pathname === item.href || pathname.startsWith(item.href + "/")
           return (
             <Link
               key={item.name}

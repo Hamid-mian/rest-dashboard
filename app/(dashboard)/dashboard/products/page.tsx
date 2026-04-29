@@ -139,6 +139,12 @@ const inventoryItems = [
   { name: "Ginger Garlic Paste", unit: "g" },
 ]
 
+const printers = [
+  { id: "kitchen", name: "Kitchen Printer" },
+  { id: "front-desk", name: "Front Desk Printer" },
+  { id: "bar", name: "Bar Printer" },
+]
+
 export default function ProductsPage() {
   const [isCreateProductOpen, setIsCreateProductOpen] = useState(false)
   const [isCreateCategoryOpen, setIsCreateCategoryOpen] = useState(false)
@@ -220,7 +226,7 @@ export default function ProductsPage() {
                 </DialogHeader>
                 <div className="space-y-6 py-4">
                   {/* Basic Info */}
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
                       <Label>Product Name</Label>
                       <Input placeholder="Enter product name" />
@@ -235,6 +241,21 @@ export default function ProductsPage() {
                           {categories.map((cat) => (
                             <SelectItem key={cat.id} value={cat.name.toLowerCase()}>
                               {cat.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Printer</Label>
+                      <Select>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select printer" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {printers.map((printer) => (
+                            <SelectItem key={printer.id} value={printer.id}>
+                              {printer.name}
                             </SelectItem>
                           ))}
                         </SelectContent>

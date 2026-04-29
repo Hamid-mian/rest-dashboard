@@ -34,7 +34,7 @@ export default function SettingsPage() {
       </div>
 
       <Tabs defaultValue="general" className="space-y-6">
-        <TabsList className="flex-wrap">
+        <TabsList className="flex-wrap w-full">
           <TabsTrigger value="general">
             <Building2 className="h-4 w-4 mr-2" />
             General
@@ -63,7 +63,7 @@ export default function SettingsPage() {
             <h3 className="text-lg font-semibold text-card-foreground mb-4">
               Restaurant Information
             </h3>
-            <div className="space-y-4 max-w-2xl">
+            <div className="space-y-4 max-w-full">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>Restaurant Name</Label>
@@ -122,7 +122,7 @@ export default function SettingsPage() {
             <h3 className="text-lg font-semibold text-card-foreground mb-4">
               Tax & Invoice Settings
             </h3>
-            <div className="space-y-4 max-w-2xl">
+            <div className="space-y-4 max-w-full">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>Tax Rate (%)</Label>
@@ -167,7 +167,7 @@ export default function SettingsPage() {
             <h3 className="text-lg font-semibold text-card-foreground mb-4">
               Notification Preferences
             </h3>
-            <div className="space-y-4 max-w-2xl">
+            <div className="space-y-4 max-w-full">
               <div className="flex items-center justify-between p-4 rounded-lg border border-border">
                 <div>
                   <p className="font-medium text-card-foreground">New Order Alerts</p>
@@ -218,7 +218,7 @@ export default function SettingsPage() {
             <h3 className="text-lg font-semibold text-card-foreground mb-4">
               Security Settings
             </h3>
-            <div className="space-y-4 max-w-2xl">
+            <div className="space-y-4 max-w-full">
               <div className="flex items-center justify-between p-4 rounded-lg border border-border">
                 <div>
                   <p className="font-medium text-card-foreground">Two-Factor Authentication</p>
@@ -270,7 +270,7 @@ export default function SettingsPage() {
             <h3 className="text-lg font-semibold text-card-foreground mb-4">
               Appearance Settings
             </h3>
-            <div className="space-y-4 max-w-2xl">
+            <div className="space-y-4 max-w-full">
               <div className="space-y-2">
                 <Label>Theme</Label>
                 <div className="grid grid-cols-3 gap-3">

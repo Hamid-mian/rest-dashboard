@@ -11,12 +11,16 @@ export default function DashboardLayout({
   children: React.ReactNode
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 
   return (
     <div className="min-h-screen bg-background">
       {/* Desktop Sidebar */}
       <div className="hidden md:block">
-        <Sidebar />
+        <Sidebar
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
+        />
       </div>
 
       {/* Mobile Sidebar Overlay */}
@@ -29,13 +33,21 @@ export default function DashboardLayout({
             className="fixed left-0 top-0 h-full w-64"
             onClick={(e) => e.stopPropagation()}
           >
-            <Sidebar />
+            <Sidebar
+              mobile
+              onMobileClose={() => setMobileMenuOpen(false)}
+            />
           </div>
         </div>
       )}
 
       {/* Main Content */}
-      <div className={cn("transition-all duration-300 md:ml-64")}>
+      <div
+        className={cn(
+          "transition-all duration-300",
+          sidebarCollapsed ? "md:ml-16" : "md:ml-64"
+        )}
+      >
         <TopNavbar onMenuClick={() => setMobileMenuOpen(true)} />
         <main className="p-4 md:p-6">{children}</main>
       </div>
